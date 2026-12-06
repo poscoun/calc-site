@@ -6,6 +6,8 @@ export type GuideMeta = {
   calculator: string;
   /** YYYY-MM-DD */
   published: string;
+  /** 내용을 고쳐 다시 검수한 날 (YYYY-MM-DD). 없으면 published와 같음 */
+  updated?: string;
 };
 
 // 최신 글이 위로
