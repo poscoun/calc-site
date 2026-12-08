@@ -13,7 +13,7 @@ export const TOPICS: GuideTopic[] = [
   { id: "salary", name: "월급·실수령액", calculators: ["net-salary"] },
   { id: "retirement", name: "퇴직금·실업급여", calculators: ["severance-pay", "unemployment-benefit"] },
   { id: "work", name: "주휴수당·연차", calculators: ["weekly-holiday-pay", "annual-leave"] },
-  { id: "loan", name: "대출", calculators: ["loan-interest"] },
+  { id: "loan", name: "대출", calculators: ["loan-interest", "prepayment-fee"] },
 ];
 
 export type TopicGroup = GuideTopic & { guides: GuideMeta[] };

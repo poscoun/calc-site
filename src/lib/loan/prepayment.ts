@@ -52,3 +52,59 @@ export function dsrRatio(annualDebtService: number, annualIncome: number): numbe
   if (annualIncome <= 0) throw new LoanInputError("연소득은 1원 이상이어야 합니다.");
   return Math.round((annualDebtService / annualIncome) * 1000) / 10;
 }
+
+const DAY_MS = 86_400_000;
+const THREE_YEARS_DAYS = 1_095;
+/** "YYYY-MM-DD" → UTC 기준 일 번호 */
+function dayNumber(iso: string): number {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) throw new LoanInputError("날짜는 YYYY-MM-DD 형식이어야 합니다.");
+  const t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  const d = new Date(t);
+  if (d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) throw new LoanInputError("존재하지 않는 날짜입니다.");
+  return t / DAY_MS;
+}
+/** iso 날짜에 n년을 더한 일 번호 (2/29 → 다음 해 3/1) */
+function addYears(iso: string, n: number): number {
+  const [y, m, d] = iso.split("-").map(Number);
+  return Date.UTC(y + n, m - 1, d) / DAY_MS;
+}
+
+export type PrepaymentByDatesInput = {
+  amount: number;
+  feeRateMilli: number;
+  /** 대출 실행일 YYYY-MM-DD */
+  loanDate: string;
+  /** 대출 기간 (년, 1~50) */
+  termYears: number;
+  /** 중도상환일 YYYY-MM-DD */
+  repayDate: string;
+  exemptAmount?: number;
+};
+
+export type PrepaymentByDatesResult = {
+  fee: number;
+  /** 수수료 계산에 쓰는 대출기간 일수 (최대 3년) */
+  loanDays: number;
+  /** 잔존일수 */
+  remainingDays: number;
+  /** 수수료가 없어지는 날 (대출일 + min(기간, 3년)) YYYY-MM-DD */
+  freeFrom: string;
+};
+
+/** 날짜로 중도상환수수료 계산. 3년이 지났거나 만기 이후면 0원. */
+export function prepaymentFeeByDates(input: PrepaymentByDatesInput): PrepaymentByDatesResult {
+  const { loanDate, termYears, repayDate } = input;
+  if (!Number.isInteger(termYears) || termYears < 1 || termYears > 50) throw new LoanInputError("대출 기간은 1~50년입니다.");
+  const start = dayNumber(loanDate);
+  const repay = dayNumber(repayDate);
+  if (repay < start) throw new LoanInputError("상환일이 대출일보다 빠릅니다.");
+  const capped = termYears >= PREPAYMENT_FEE_YEARS;
+  const end = addYears(loanDate, Math.min(termYears, PREPAYMENT_FEE_YEARS));
+  // 3년 이상 대출은 대출기간을 3년(1,095일)으로 본다 (KB국민은행 안내, loan-prepayment-fee 글과 같은 기준).
+  // 윤년이 끼면 실제 잔존일수가 1,096일까지 나올 수 있어 대출기간으로 자른다.
+  const loanDays = capped ? THREE_YEARS_DAYS : end - start;
+  const remainingDays = Math.min(loanDays, Math.max(0, end - repay));
+  const fee = prepaymentFee({ ...input, loanDays, remainingDays });
+  return { fee, loanDays, remainingDays, freeFrom: new Date(end * DAY_MS).toISOString().slice(0, 10) };
+}
