@@ -165,6 +165,7 @@ export const guides: GuideMeta[] = [
     description: "총급여 25%까지는 신용카드, 그 이후는 체크카드. 같은 2,000만 원을 써도 공제가 두 배 차이 나는 이유.",
     calculator: "yearend-tax",
     published: "2026-11-25",
+    updated: "2026-12-08",
   },
   {
     slug: "child-deduction-2026",
