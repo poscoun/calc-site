@@ -30,8 +30,9 @@ export const guides: GuideMeta[] = [
     slug: "loan-prepayment-fee",
     title: "중도상환수수료 계산법, 1억 갚으면 얼마? (2025년 개편 후 요율)",
     description: "주담대 1억 원을 1년 만에 갚으면 변동금리 0.55% 기준 중도상환수수료는 366,666원입니다. 계산식, 2025년 개편 전후 요율, 3년 면제와 연 10% 면제, 대환 손익 계산까지 정리했습니다.",
-    calculator: "loan-interest",
+    calculator: "prepayment-fee",
     published: "2026-11-25",
+    updated: "2026-12-08",
   },
   {
     slug: "severance-under-one-year",

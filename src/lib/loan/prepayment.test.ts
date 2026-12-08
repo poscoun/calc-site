@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { equalPayment, LoanInputError, loanSchedule } from "./loan";
-import { dsrMaxPrincipal, dsrRatio, prepaymentFee } from "./prepayment";
+import { dsrMaxPrincipal, dsrRatio, prepaymentFee, prepaymentFeeByDates } from "./prepayment";
 
 const fee = (amount: number, feeRateMilli: number, remainingDays: number, exemptAmount = 0, loanDays = 1095) =>
   prepaymentFee({ amount, feeRateMilli, loanDays, remainingDays, exemptAmount });
@@ -46,5 +46,40 @@ describe("DSR (dsr-stress-limit-2026 해설글)", () => {
     expect(equalPayment(p, 7000, 360) * 12).toBeLessThanOrEqual(5e7 * 0.4 + 12);
     expect(dsrMaxPrincipal(1.2e7, 50, 0, 12)).toBe(6_000_000);
     expect(() => dsrMaxPrincipal(0, 40, 4000, 360)).toThrow(LoanInputError);
+  });
+});
+
+describe("prepaymentFeeByDates", () => {
+  const base = { amount: 100_000_000, feeRateMilli: 550, loanDate: "2026-01-02", termYears: 30 };
+  // 대출기간은 1,095일 고정, 잔존일수는 실제 날짜 (2028-02-29 포함 731일)
+  it("1억, 0.55%, 대출 1년 후 상환 → 잔존 731일", () => {
+    const r = prepaymentFeeByDates({ ...base, repayDate: "2027-01-02" });
+    expect(r.loanDays).toBe(1095);
+    expect(r.remainingDays).toBe(731);
+    expect(r.fee).toBe(367_168);
+    expect(r.freeFrom).toBe("2029-01-02");
+  });
+  it("연 10% 면제 2,000만 원", () => {
+    expect(prepaymentFeeByDates({ ...base, repayDate: "2027-01-02", exemptAmount: 20_000_000 }).fee).toBe(293_735);
+  });
+  it("해설글 예시와 같은 잔존 730일이면 366,666원", () => {
+    expect(prepaymentFeeByDates({ ...base, loanDate: "2029-01-02", repayDate: "2030-01-02" }).fee).toBe(366_666);
+  });
+  it("대출 당일 상환이어도 잔존일수는 대출기간을 넘지 않음", () => {
+    expect(prepaymentFeeByDates({ ...base, repayDate: "2026-01-02" }).remainingDays).toBe(1095);
+  });
+  it("3년 지나면 0원", () => {
+    expect(prepaymentFeeByDates({ ...base, repayDate: "2029-01-02" }).fee).toBe(0);
+    expect(prepaymentFeeByDates({ ...base, repayDate: "2031-05-01" }).remainingDays).toBe(0);
+  });
+  it("기간 2년 대출은 만기까지만", () => {
+    const r = prepaymentFeeByDates({ ...base, termYears: 2, repayDate: "2027-01-02" });
+    expect(r.loanDays).toBe(730);
+    expect(r.remainingDays).toBe(365);
+  });
+  it("잘못된 입력", () => {
+    expect(() => prepaymentFeeByDates({ ...base, repayDate: "2025-12-31" })).toThrow(LoanInputError);
+    expect(() => prepaymentFeeByDates({ ...base, repayDate: "2027-02-30" })).toThrow(LoanInputError);
+    expect(() => prepaymentFeeByDates({ ...base, termYears: 0, repayDate: "2027-01-02" })).toThrow(LoanInputError);
   });
 });
