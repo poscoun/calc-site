@@ -13,6 +13,13 @@ export type GuideMeta = {
 // 최신 글이 위로
 export const guides: GuideMeta[] = [
   {
+    slug: "card-deduction-table-2026",
+    title: "총급여별 카드 소득공제 표, 얼마부터 공제되고 얼마 쓰면 한도일까 (2026년 귀속)",
+    description: "총급여 4,000만 원이면 카드를 1,000만 원 넘게 써야 공제가 시작되고, 이후 체크카드로 1,000만 원을 더 쓰면 한도 300만 원을 채워 환급이 49만 5천 원 늘어납니다. 총급여 2천만~1억 원 500만 원 단위 표.",
+    calculator: "yearend-tax",
+    published: "2026-12-08",
+  },
+  {
     slug: "dsr-stress-limit-2026",
     title: "DSR 40%와 스트레스 DSR, 연봉 5,000만 원 주담대 한도 계산 (2026년)",
     description: "연봉 5,000만 원, 금리 4%, 30년이면 DSR 40% 한도는 약 3억 4,910만 원이지만, 수도권 변동금리는 스트레스 금리 3%p가 붙어 약 2억 5,051만 원으로 줄어듭니다. DSR 계산법과 한도를 늘리는 방법을 정리했습니다.",
