@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ChildEducation } from "@/lib/tax/deductions";
 import { estimateYearend, type Breakdown } from "@/lib/tax/yearend";
@@ -173,6 +174,10 @@ export default function YearendForm() {
         <Field label="전통시장" name="market" {...f} />
         <Field label="대중교통" name="transit" {...f} />
         <Field label="카드 한도 증액 대상 자녀" name="cardKids" suffix="명" {...f} hint="기본공제 대상 20세 이하 자녀 (2006년 이후 출생). 최대 2명까지 반영" />
+        <p className="text-sm opacity-80 sm:col-span-2">
+          총급여 25%를 넘게 써야 공제가 시작됩니다.{" "}
+          <Link href="/guides/card-deduction-table-2026/" className="underline underline-offset-2">총급여별 공제 시작 금액·한도 표 보기</Link>
+        </p>
       </Section>
 
       <Section title="4. 보험·의료·교육·기부">

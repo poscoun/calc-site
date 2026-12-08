@@ -9,7 +9,12 @@ const dot = (d: string) => `${d.replaceAll("-", ". ")}.`;
 export default function GuideFooter({ slug }: { slug: string }) {
   const self = guides.find((g) => g.slug === slug);
   const calc = calculators.find((c) => c.slug === self?.calculator);
-  const others = guides.filter((g) => g.slug !== slug).slice(0, 3);
+  // 같은 계산기 주제의 글을 먼저, 모자라면 최신 글로 채운다
+  const rest = guides.filter((g) => g.slug !== slug);
+  const others = [
+    ...rest.filter((g) => g.calculator === self?.calculator),
+    ...rest.filter((g) => g.calculator !== self?.calculator),
+  ].slice(0, 4);
   const sources = guideSources[slug] ?? [];
   const modified = self?.updated ?? self?.published;
   const jsonLd = self && {
