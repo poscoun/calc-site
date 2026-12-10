@@ -20,6 +20,7 @@ const EI_PREMIUM = law("고용보험 및 산업재해보상보험의 보험료�
 
 /** 가이드별 참고 법령·자료. 글 본문에서 인용한 조문을 우선한다. */
 export const guideSources: Record<string, Source[]> = {
+  "yearend-refund-table-2026": [law("소득세법", "제59조의3"), law("조세특례제한법", "제126조의2"), law("소득세법", "제134조"), NTS],
   "card-deduction-table-2026": [law("조세특례제한법", "제126조의2"), law("소득세법", "제59조"), NTS],
   "dsr-stress-limit-2026": [FSC, KFB],
   "loan-prepayment-fee": [law("금융소비자 보호에 관한 법률"), FSC],
