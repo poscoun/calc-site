@@ -114,10 +114,11 @@ export const guides: GuideMeta[] = [
   },
   {
     slug: "check-last-year-salary",
-    title: "작년 연봉(총급여) 확인하는 법, 홈택스 원천징수영수증 조회",
-    description: "작년 총급여와 낸 세금은 근로소득 원천징수영수증 한 장에 다 나옵니다. 홈택스·손택스 조회 경로, 영수증에서 볼 칸, 연봉과 총급여의 차이, 이직자·퇴사자 확인법까지 정리했습니다.",
+    title: "작년 연봉 확인하는 법, 원천징수영수증 조회·출력 (전 직장 포함)",
+    description: "작년 연봉(총급여)과 낸 세금은 근로소득 원천징수영수증 한 장에 다 나옵니다. 홈택스·손택스에서 조회·출력하는 경로, 전 직장 연봉 확인법, 영수증에서 볼 칸, 계약 연봉과 총급여의 차이까지 정리했습니다.",
     calculator: "yearend-tax",
     published: "2026-11-25",
+    updated: "2026-12-14",
   },
   {
     slug: "dual-income-couple-yearend",
@@ -143,10 +144,11 @@ export const guides: GuideMeta[] = [
   },
   {
     slug: "loan-repayment-methods",
-    title: "원리금균등 vs 원금균등 vs 만기일시, 3억 대출 이자 비교",
-    description: "3억 원을 연 4%로 30년 빌리면 원리금균등은 월 143만 원, 총이자 2억 1,560만 원. 원금균등으로 바꾸면 이자가 3,500만 원 줄어듭니다. 상환 방식별 차이와 고르는 기준을 정리했습니다.",
+    title: "원리금균등 vs 원금균등 vs 만기일시 상환 비교, 3억 대출 이자 계산",
+    description: "3억 원을 연 4%로 30년 빌리면 원리금균등은 월 143만 원, 총이자 2억 1,560만 원. 원금균등 분할상환으로 바꾸면 이자가 3,500만 원 줄어듭니다. 상환 방식별 월 상환액 차이, 고르는 기준, 내 대출로 바로 계산하는 방법까지 정리했습니다.",
     calculator: "loan-interest",
     published: "2026-11-25",
+    updated: "2026-12-14",
   },
   {
     slug: "severance-pay-calculation",
@@ -164,10 +166,11 @@ export const guides: GuideMeta[] = [
   },
   {
     slug: "pension-savings-yearend",
-    title: "연금저축·IRP로 연말정산 환급 늘리기 (2026년 귀속)",
-    description: "12월 31일까지 넣은 금액만 공제됩니다. 총급여별 공제율, 한도, 실제 환급 증가액을 계산 예시로 정리했습니다.",
+    title: "연금저축·IRP 연말정산, 12월 31일까지 넣으면 최대 148만 원 환급 (2026년 귀속)",
+    description: "연금저축 600만 원은 환급 최대 99만 원, IRP까지 900만 원이면 148만 5천 원(총급여 5,500만 원 이하). 12월 31일 입금분까지 공제되는 마감, 총급여별 공제율과 한도, 환급 증가액을 계산 예시로 정리했습니다.",
     calculator: "yearend-tax",
     published: "2026-11-25",
+    updated: "2026-12-14",
   },
   {
     slug: "credit-vs-debit-card-deduction",
