@@ -32,6 +32,7 @@ export const guides: GuideMeta[] = [
     description: "연봉 5,000만 원, 금리 4%, 30년이면 DSR 40% 한도는 약 3억 4,910만 원이지만, 수도권 변동금리는 스트레스 금리 3%p가 붙어 약 2억 5,051만 원으로 줄어듭니다. DSR 계산법과 한도를 늘리는 방법을 정리했습니다.",
     calculator: "loan-interest",
     published: "2026-11-25",
+    updated: "2026-12-15",
   },
   {
     slug: "loan-prepayment-fee",
@@ -103,7 +104,7 @@ export const guides: GuideMeta[] = [
     description: "부양가족 1명당 150만 원 소득공제. 총급여 5,000만 원이면 부모님 한 분 공제로 환급이 약 25만 원 늘어납니다. 나이·소득 요건, 따로 사는 부모님, 중복공제 주의점을 정리했습니다.",
     calculator: "yearend-tax",
     published: "2026-11-25",
-    updated: "2026-12-08",
+    updated: "2026-12-16",
   },
   {
     slug: "yearend-refund-timing",
@@ -140,7 +141,7 @@ export const guides: GuideMeta[] = [
     description: "총급여 5,000만 원 무주택 세대주가 월세 60만 원을 내면 연말정산 환급이 약 135만 원 늘어납니다. 대상 요건, 공제율, 서류, 놓쳤을 때 경정청구까지 정리했습니다.",
     calculator: "yearend-tax",
     published: "2026-11-25",
-    updated: "2026-12-08",
+    updated: "2026-12-16",
   },
   {
     slug: "loan-repayment-methods",
