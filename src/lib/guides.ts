@@ -104,7 +104,7 @@ export const guides: GuideMeta[] = [
     description: "부양가족 1명당 150만 원 소득공제. 총급여 5,000만 원이면 부모님 한 분 공제로 환급이 약 25만 원 늘어납니다. 나이·소득 요건, 따로 사는 부모님, 중복공제 주의점을 정리했습니다.",
     calculator: "yearend-tax",
     published: "2026-11-25",
-    updated: "2026-12-08",
+    updated: "2026-12-16",
   },
   {
     slug: "yearend-refund-timing",
