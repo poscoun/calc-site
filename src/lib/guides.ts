@@ -32,6 +32,7 @@ export const guides: GuideMeta[] = [
     description: "연봉 5,000만 원, 금리 4%, 30년이면 DSR 40% 한도는 약 3억 4,910만 원이지만, 수도권 변동금리는 스트레스 금리 3%p가 붙어 약 2억 5,051만 원으로 줄어듭니다. DSR 계산법과 한도를 늘리는 방법을 정리했습니다.",
     calculator: "loan-interest",
     published: "2026-11-25",
+    updated: "2026-12-15",
   },
   {
     slug: "loan-prepayment-fee",
