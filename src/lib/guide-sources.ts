@@ -43,7 +43,11 @@ export const guideSources: Record<string, Source[]> = {
   "net-salary-deductions-2026": [law("소득세법 시행령", "제194조"), PENSION, HEALTH, EI_PREMIUM],
   "net-salary-table-2026": [law("소득세법 시행령", "제194조"), PENSION, HEALTH, EI_PREMIUM],
   "loan-repayment-methods": [KFB],
-  "monthly-rent-tax-credit": [law("조세특례제한법", "제95조의2"), law("조세특례제한법 시행령", "제95조")],
+  "monthly-rent-tax-credit": [
+    law("조세특례제한법", "제95조의2"),
+    law("조세특례제한법 시행령", "제95조"),
+    { label: "국세청 연말정산 맞춤형 안내: 월세액 세액공제", url: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40613&cntntsId=239025" },
+  ],
   "medical-expense-credit": [law("소득세법", "제59조의4"), law("소득세법 시행령", "제118조의5")],
   "child-deduction-2026": [law("소득세법", "제59조의2"), NTS],
   "credit-vs-debit-card-deduction": [law("조세특례제한법", "제126조의2"), NTS],

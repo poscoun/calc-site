@@ -141,7 +141,7 @@ export const guides: GuideMeta[] = [
     description: "총급여 5,000만 원 무주택 세대주가 월세 60만 원을 내면 연말정산 환급이 약 135만 원 늘어납니다. 대상 요건, 공제율, 서류, 놓쳤을 때 경정청구까지 정리했습니다.",
     calculator: "yearend-tax",
     published: "2026-11-25",
-    updated: "2026-12-08",
+    updated: "2026-12-16",
   },
   {
     slug: "loan-repayment-methods",
