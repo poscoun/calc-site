@@ -13,6 +13,13 @@ export type GuideMeta = {
 // 최신 글이 위로
 export const guides: GuideMeta[] = [
   {
+    slug: "previous-salary-proof",
+    title: "직전 연봉 증빙, 이직할 때 무슨 서류를 내나 (올해 연봉 환산법)",
+    description: "이직할 때 직전 연봉은 작년분이면 원천징수영수증, 올해분이면 급여명세서로 증빙합니다. 올해 중간에 옮길 때 연봉 환산하는 법, 성과급·식대를 넣고 빼는 기준, 12월·1월에 이직할 때 주의할 점을 정리했습니다.",
+    calculator: "net-salary",
+    published: "2026-12-24",
+  },
+  {
     slug: "yearend-refund-table-2026",
     title: "연봉별 연말정산 환급 예시표, 공제 없으면 얼마 더 낼까 (2026년 귀속)",
     description: "1인 가구가 공제 없이 연말정산하면 총급여 3,000만~6,500만 원은 추가 납부가 나옵니다(4,000만 원 −32만 원). 연금저축 600만 원과 카드 공제를 채우면 같은 4,000만 원이 115만 원 환급으로 바뀝니다. 총급여 2,500만~1억 원 표.",
@@ -119,7 +126,7 @@ export const guides: GuideMeta[] = [
     description: "작년 연봉(총급여)과 낸 세금은 근로소득 원천징수영수증 한 장에 다 나옵니다. 홈택스·손택스에서 조회·출력하는 경로, 전 직장 연봉 확인법, 영수증에서 볼 칸, 계약 연봉과 총급여의 차이까지 정리했습니다.",
     calculator: "yearend-tax",
     published: "2026-11-25",
-    updated: "2026-12-14",
+    updated: "2026-12-24",
   },
   {
     slug: "dual-income-couple-yearend",
